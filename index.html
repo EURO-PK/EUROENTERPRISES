@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Euro Enterprises | Solar, uPVC & Construction Specialists</title>
+<meta name="description" content="Euro Enterprises delivers premium solar installations, energy-efficient uPVC doors & windows, and turnkey general construction for homes and businesses." />
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: {
+            50: '#eef2f7', 100: '#d7e1ee', 200: '#aec3dd', 300: '#86a5cc',
+            400: '#4d76a8', 500: '#1f4373', 600: '#16345c',
+            700: '#102746', 800: '#0a1c33', 900: '#06121f'
+          },
+          amber: { 400: '#f5a623', 500: '#e9941a', 600: '#cc7e0f' },
+          leaf:  { 400: '#3cae66', 500: '#2e8b57', 600: '#237044' }
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'sans-serif'],
+          sans: ['Inter', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Space Grotesk', sans-serif; }
+
+  /* Signature: the "seam line" — a thin diagonal gradient seam that runs through
+     the hero, echoing where a solar panel frame meets a uPVC sightline meets a
+     construction chalk-line. Used once, sparingly, as the page's visual thread. */
+  .seam {
+    position: relative;
+  }
+  .seam::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(115deg, transparent 0%, transparent 48%, rgba(245,166,35,0.55) 49%, rgba(245,166,35,0.55) 49.6%, transparent 50.4%, transparent 100%),
+      linear-gradient(115deg, transparent 0%, transparent 60%, rgba(46,139,87,0.35) 61%, rgba(46,139,87,0.35) 61.4%, transparent 62%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .grid-overlay {
+    background-image: linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  .hero-photo {
+    background-image: linear-gradient(180deg, rgba(6,18,31,0.86) 0%, rgba(10,28,51,0.92) 60%, rgba(10,28,51,0.98) 100%),
+      url('https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=1920&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .card-hover { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+  .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -15px rgba(10,28,51,0.35); }
+
+  .underline-grow { position: relative; }
+  .underline-grow::after {
+    content: ''; position: absolute; left: 0; bottom: -6px; height: 2px; width: 0;
+    background: linear-gradient(90deg,#f5a623,#2e8b57); transition: width .3s ease;
+  }
+  .underline-grow:hover::after { width: 100%; }
+
+  #mobile-menu { transition: max-height .35s ease, opacity .25s ease; }
+
+  .focus-ring:focus-visible { outline: 2px solid #f5a623; outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+
+<body class="bg-white text-navy-800 antialiased">
+
+<!-- ============ NAVBAR ============ -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 bg-navy-900/95 backdrop-blur border-b border-white/5">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-2.5 focus-ring rounded">
+      <span class="flex h-9 w-9 items-center justify-center rounded-md bg-gradient-to-br from-amber-400 to-leaf-500 text-navy-900 font-display font-bold text-sm">EE</span>
+      <span class="font-display font-semibold text-white text-lg tracking-tight">Euro Enterprises</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-9 text-sm font-medium text-navy-100">
+      <a href="#home" class="underline-grow hover:text-white transition-colors">Home</a>
+      <a href="#services" class="underline-grow hover:text-white transition-colors">Services</a>
+      <a href="#about" class="underline-grow hover:text-white transition-colors">About</a>
+      <a href="#contact" class="underline-grow hover:text-white transition-colors">Contact</a>
+    </div>
+
+    <div class="hidden md:block">
+      <a href="#contact" class="inline-flex items-center gap-2 rounded-md bg-amber-500 hover:bg-amber-400 text-navy-900 font-semibold text-sm px-5 py-2.5 transition-colors focus-ring">
+        Get a Quote
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Mobile toggle -->
+    <button id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden text-white p-2 -mr-2 focus-ring rounded">
+      <svg id="icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="icon-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden max-h-0 overflow-hidden opacity-0 bg-navy-900 border-t border-white/5">
+    <div class="px-5 py-5 flex flex-col gap-4 text-navy-100 font-medium">
+      <a href="#home" class="mobile-link py-1">Home</a>
+      <a href="#services" class="mobile-link py-1">Services</a>
+      <a href="#about" class="mobile-link py-1">About</a>
+      <a href="#contact" class="mobile-link py-1">Contact</a>
+      <a href="#contact" class="mobile-link mt-2 inline-flex justify-center rounded-md bg-amber-500 text-navy-900 font-semibold px-5 py-3">Get a Quote</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="hero-photo seam relative pt-[72px] min-h-[92vh] flex items-center">
+  <div class="grid-overlay absolute inset-0"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 relative z-10 w-full">
+    <div class="max-w-3xl">
+      <span class="inline-flex items-center gap-2 text-amber-400 text-xs font-semibold uppercase tracking-[0.18em] mb-6">
+        <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+        Solar &middot; uPVC &middot; Construction
+      </span>
+      <h1 class="font-display text-white font-semibold leading-[1.05] text-4xl sm:text-5xl lg:text-6xl tracking-tight">
+        Built to last. Engineered to save.
+      </h1>
+      <p class="mt-6 text-navy-100 text-lg leading-relaxed max-w-xl">
+        Euro Enterprises brings together solar power, energy-efficient uPVC doors &amp; windows,
+        and turnkey general construction under one trusted roof — so your property runs cleaner,
+        seals tighter, and stands stronger, for decades to come.
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#services" class="inline-flex items-center gap-2 rounded-md bg-amber-500 hover:bg-amber-400 text-navy-900 font-semibold px-6 py-3.5 transition-colors focus-ring">
+          Our Services
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#contact" class="inline-flex items-center gap-2 rounded-md border border-white/25 hover:border-white/60 text-white font-semibold px-6 py-3.5 transition-colors focus-ring">
+          Free Consultation
+        </a>
+      </div>
+
+      <div class="mt-14 grid grid-cols-3 max-w-md gap-6 border-t border-white/10 pt-7">
+        <div>
+          <p class="font-display text-2xl text-white font-semibold">15+</p>
+          <p class="text-navy-200 text-xs mt-1">Years in business</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl text-white font-semibold">1,200+</p>
+          <p class="text-navy-200 text-xs mt-1">Projects delivered</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl text-white font-semibold">100%</p>
+          <p class="text-navy-200 text-xs mt-1">In-house installers</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl">
+      <span class="text-leaf-600 text-xs font-semibold uppercase tracking-[0.18em]">What we do</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-900 mt-3 tracking-tight">
+        Three crafts. One standard of quality.
+      </h2>
+      <p class="mt-4 text-navy-500 leading-relaxed">
+        Whether you're cutting energy bills, sealing out the weather, or rebuilding from the
+        ground up, every Euro Enterprises project is engineered for performance and finished
+        to last.
+      </p>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-7">
+
+      <!-- Solar -->
+      <div class="card-hover rounded-xl border border-navy-100 p-8 bg-white">
+        <div class="h-12 w-12 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-500 mb-6">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        </div>
+        <h3 class="font-display text-xl font-semibold text-navy-900">Solar Installations</h3>
+        <p class="mt-3 text-navy-500 text-sm leading-relaxed">
+          Residential and commercial solar systems designed around your roof, your usage, and
+          your budget — built to cut bills and carbon for the long run.
+        </p>
+        <ul class="mt-5 space-y-2.5 text-sm text-navy-600">
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 shrink-0 text-leaf-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Lower monthly electricity bills</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 shrink-0 text-leaf-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Clean, renewable energy supply</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 shrink-0 text-leaf-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Tiered systems for homes & businesses</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 shrink-0 text-leaf-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Ongoing monitoring & maintenance</li>
+        </ul>
+      </div>
+
+      <!-- uPVC -->
+      <div class="card-hover rounded-xl border border-navy-100 p-8 bg-white">
+        <div class="h-12 w-12 rounded-lg bg-navy-500/10 flex items-center justify-center text-navy-600 mb-6">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg>
+        </div>
+        <h3 class="font-display text-xl font-semibold text-navy-900">uPVC Doors &amp; Windows</h3>
+        <p class="mt-3 text-navy-500 text-sm leading-relaxed">
+          Weatherproof, energy-efficient uPVC doors and windows that keep interiors comfortable
+          year-round, in profiles built to handle real climate stress.
+        </p>
+        <ul class="mt-5 space-y-2.5 text-sm text-navy-600">
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 shrink-0 text-leaf-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Thermal & acoustic insulation</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 shrink-0 text-leaf-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Weatherproof, low-maintenance seals</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 shrink-0 text-leaf-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Modern profiles, custom finishes</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 shrink-0 text-leaf-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Built for decades of daily use</li>
+        </ul>
+      </div>
+
+      <!-- Construction -->
+      <div class="card-hover rounded-xl border border-navy-100 p-8 bg-white">
+        <div class="h-12 w-12 rounded-lg bg-leaf-500/10 flex items-center justify-center text-leaf-600 mb-6">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>
+        </div>
+        <h3 class="font-display text-xl font-semibold text-navy-900">General Construction</h3>
+        <p class="mt-3 text-navy-500 text-sm leading-relaxed">
+          From single-room renovations to full turnkey builds, our teams manage every trade and
+          material so your project finishes on spec and on schedule.
+        </p>
+        <ul class="mt-5 space-y-2.5 text-sm text-navy-600">
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 shrink-0 text-leaf-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Renovations & extensions</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 shrink-0 text-leaf-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Turnkey project management</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 shrink-0 text-leaf-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Premium, vetted materials</li>
+          <li class="flex gap-2"><svg class="w-4 h-4 mt-0.5 shrink-0 text-leaf-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Single point of accountability</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="py-24 bg-navy-50">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl">
+      <span class="text-amber-600 text-xs font-semibold uppercase tracking-[0.18em]">Why choose us</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-900 mt-3 tracking-tight">
+        The difference shows up after we leave.
+      </h2>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
+      <div class="bg-white rounded-xl p-7 border border-navy-100">
+        <div class="h-10 w-10 rounded-md bg-amber-500/10 flex items-center justify-center text-amber-500 mb-5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-navy-900">Premium Quality</h3>
+        <p class="mt-2 text-sm text-navy-500 leading-relaxed">Every material is vetted and every install held to the same exacting standard, regardless of project size.</p>
+      </div>
+      <div class="bg-white rounded-xl p-7 border border-navy-100">
+        <div class="h-10 w-10 rounded-md bg-leaf-500/10 flex items-center justify-center text-leaf-600 mb-5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-navy-900">Energy Efficiency</h3>
+        <p class="mt-2 text-sm text-navy-500 leading-relaxed">Solar systems and uPVC profiles chosen specifically to lower your energy costs, not just hit a spec sheet.</p>
+      </div>
+      <div class="bg-white rounded-xl p-7 border border-navy-100">
+        <div class="h-10 w-10 rounded-md bg-navy-500/10 flex items-center justify-center text-navy-600 mb-5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-navy-900">Expert Installers</h3>
+        <p class="mt-2 text-sm text-navy-500 leading-relaxed">In-house, trained crews — not subcontracted strangers — handle every stage of your project.</p>
+      </div>
+      <div class="bg-white rounded-xl p-7 border border-navy-100">
+        <div class="h-10 w-10 rounded-md bg-amber-500/10 flex items-center justify-center text-amber-500 mb-5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v3M16 4v3"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-navy-900">Turnkey Management</h3>
+        <p class="mt-2 text-sm text-navy-500 leading-relaxed">One team, one timeline, one point of contact — from first site visit to final walkthrough.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-14 items-center">
+    <div>
+      <span class="text-leaf-600 text-xs font-semibold uppercase tracking-[0.18em]">About Euro Enterprises</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-900 mt-3 tracking-tight">
+        Property improvement, taken seriously.
+      </h2>
+      <p class="mt-6 text-navy-500 leading-relaxed">
+        Euro Enterprises was founded on a simple belief: the systems that keep a property
+        running — its power, its seals, its structure — deserve the same rigor as the spaces
+        people see every day. We've grown into a team that homeowners and commercial property
+        owners trust precisely because we treat every project, large or small, with that same
+        seriousness.
+      </p>
+      <p class="mt-4 text-navy-500 leading-relaxed">
+        We work across three disciplines — solar energy, uPVC doors and windows, and general
+        construction — because they're rarely separate problems in practice. A renovation often
+        needs new glazing. A new build often calls for solar from day one. Keeping these crafts
+        in-house means fewer handoffs, fewer surprises, and a finished result that holds up for
+        years, not just for the photos.
+      </p>
+      <div class="mt-8 grid grid-cols-2 gap-6">
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-leaf-500 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg>
+          <p class="text-sm text-navy-700">Sustainable materials and methods by default</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-leaf-500 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg>
+          <p class="text-sm text-navy-700">Licensed, insured, and locally accountable</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-leaf-500 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg>
+          <p class="text-sm text-navy-700">Transparent quotes, no hidden line items</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-leaf-500 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg>
+          <p class="text-sm text-navy-700">Warrantied workmanship on every project</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div class="rounded-2xl overflow-hidden border border-navy-100">
+        <img src="https://images.unsplash.com/photo-1556767576-5ec41e3239ea?q=80&w=1200&auto=format&fit=crop" alt="Construction and renovation site managed by Euro Enterprises" class="w-full h-[420px] object-cover" />
+      </div>
+      <div class="absolute -bottom-6 -left-6 bg-navy-900 text-white rounded-xl p-6 shadow-xl hidden sm:block">
+        <p class="font-display text-2xl font-semibold text-amber-400">15+ yrs</p>
+        <p class="text-xs text-navy-200 mt-1">Serving homeowners &amp;<br/>property owners</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / LEAD FORM ============ -->
+<section id="contact" class="py-24 bg-navy-900 relative overflow-hidden">
+  <div class="grid-overlay absolute inset-0 opacity-50"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+    <div class="max-w-2xl">
+      <span class="text-amber-400 text-xs font-semibold uppercase tracking-[0.18em]">Get in touch</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-white mt-3 tracking-tight">
+        Tell us about your project.
+      </h2>
+      <p class="mt-4 text-navy-200 leading-relaxed">
+        Share a few details and our team will follow up with a tailored quote — usually within
+        one business day.
+      </p>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-5 gap-10">
+
+      <!-- Form -->
+      <form id="quote-form" class="lg:col-span-3 bg-white rounded-2xl p-7 sm:p-9 space-y-5">
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="name" class="block text-sm font-medium text-navy-700 mb-1.5">Full name</label>
+            <input id="name" name="name" type="text" required placeholder="Jane Smith"
+              class="w-full rounded-md border border-navy-100 px-4 py-3 text-sm text-navy-900 placeholder:text-navy-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400" />
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium text-navy-700 mb-1.5">Phone number</label>
+            <input id="phone" name="phone" type="tel" required placeholder="+92 300 1234567"
+              class="w-full rounded-md border border-navy-100 px-4 py-3 text-sm text-navy-900 placeholder:text-navy-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400" />
+          </div>
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium text-navy-700 mb-1.5">Email address</label>
+          <input id="email" name="email" type="email" required placeholder="jane@example.com"
+            class="w-full rounded-md border border-navy-100 px-4 py-3 text-sm text-navy-900 placeholder:text-navy-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400" />
+        </div>
+
+        <div>
+          <label for="service" class="block text-sm font-medium text-navy-700 mb-1.5">Service needed</label>
+          <select id="service" name="service" required
+            class="w-full rounded-md border border-navy-100 px-4 py-3 text-sm text-navy-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400">
+            <option value="" disabled selected>Select a service</option>
+            <option value="solar">Solar Installation</option>
+            <option value="upvc">uPVC Doors & Windows</option>
+            <option value="construction">General Construction</option>
+            <option value="other">Other / Not sure yet</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm font-medium text-navy-700 mb-1.5">Project details</label>
+          <textarea id="message" name="message" rows="4" required placeholder="Tell us about your property and what you're looking to do..."
+            class="w-full rounded-md border border-navy-100 px-4 py-3 text-sm text-navy-900 placeholder:text-navy-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 resize-none"></textarea>
+        </div>
+
+        <button type="submit"
+          class="w-full inline-flex items-center justify-center gap-2 rounded-md bg-amber-500 hover:bg-amber-400 text-navy-900 font-semibold px-6 py-3.5 transition-colors focus-ring">
+          Send my request via WhatsApp
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+
+        <p id="form-success" class="hidden text-sm text-leaf-600 font-medium text-center pt-1">
+          Opening WhatsApp with your details — just hit send on the message.
+        </p>
+      </form>
+
+      <!-- Contact details -->
+      <div class="lg:col-span-2 space-y-5">
+        <div class="bg-navy-800 rounded-xl p-6 flex gap-4">
+          <div class="h-11 w-11 rounded-md bg-amber-500/15 flex items-center justify-center text-amber-400 shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wide text-navy-300">Call or WhatsApp us</p>
+            <p class="text-white font-semibold mt-0.5">+92 333 2180943</p>
+            <p class="text-navy-300 text-xs mt-1">Mon&ndash;Sat, 9am&ndash;6pm</p>
+          </div>
+        </div>
+
+        <div class="bg-navy-800 rounded-xl p-6 flex gap-4">
+          <div class="h-11 w-11 rounded-md bg-leaf-500/15 flex items-center justify-center text-leaf-400 shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wide text-navy-300">Email us</p>
+            <p class="text-white font-semibold mt-0.5">info@euroenterprises.com</p>
+            <p class="text-navy-300 text-xs mt-1">We reply within one business day</p>
+          </div>
+        </div>
+
+        <div class="bg-navy-800 rounded-xl p-6 flex gap-4">
+          <div class="h-11 w-11 rounded-md bg-white/10 flex items-center justify-center text-white shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-wide text-navy-300">Visit us</p>
+            <p class="text-white font-semibold mt-0.5">12 Industrial Avenue, Karachi, Pakistan</p>
+            <p class="text-navy-300 text-xs mt-1">By appointment</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-navy-950 bg-navy-900 border-t border-white/5 py-12">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+    <div>
+      <a href="#home" class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center rounded-md bg-gradient-to-br from-amber-400 to-leaf-500 text-navy-900 font-display font-bold text-sm">EE</span>
+        <span class="font-display font-semibold text-white text-lg tracking-tight">Euro Enterprises</span>
+      </a>
+      <p class="text-navy-300 text-sm mt-3 max-w-sm leading-relaxed">
+        Solar installations, uPVC doors &amp; windows, and general construction — built to last,
+        engineered to save.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-x-10 gap-y-3 text-sm text-navy-300">
+      <a href="#home" class="hover:text-white transition-colors">Home</a>
+      <a href="#services" class="hover:text-white transition-colors">Services</a>
+      <a href="#about" class="hover:text-white transition-colors">About</a>
+      <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+    <p class="text-navy-400 text-xs">&copy; <span id="year"></span> Euro Enterprises. All rights reserved.</p>
+    <p class="text-navy-400 text-xs">Licensed &amp; insured &middot; Karachi, Pakistan</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+  let menuOpen = false;
+
+  function setMenu(open) {
+    menuOpen = open;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    if (open) {
+      mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+      mobileMenu.style.opacity = '1';
+      iconOpen.classList.add('hidden');
+      iconClose.classList.remove('hidden');
+    } else {
+      mobileMenu.style.maxHeight = '0px';
+      mobileMenu.style.opacity = '0';
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }
+  }
+  setMenu(false);
+
+  menuToggle.addEventListener('click', () => setMenu(!menuOpen));
+
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  // Close mobile menu on resize to desktop
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768 && menuOpen) setMenu(false);
+  });
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Lead form — builds a WhatsApp message from the form fields and opens a chat
+  const form = document.getElementById('quote-form');
+  const successMsg = document.getElementById('form-success');
+  const WHATSAPP_NUMBER = '923332180943'; // +92 332 180943, no spaces or plus sign
+
+  const serviceLabels = {
+    solar: 'Solar Installation',
+    upvc: 'uPVC Doors & Windows',
+    construction: 'General Construction',
+    other: 'Other / Not sure yet'
+  };
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    // Show native "please fill this field" prompts if anything's missing/invalid
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    const name = data.get('name').trim();
+    const phone = data.get('phone').trim();
+    const email = data.get('email').trim();
+    const service = serviceLabels[data.get('service')] || data.get('service');
+    const message = data.get('message').trim();
+
+    const text =
+      `New quote request — Euro Enterprises website\n\n` +
+      `Name: ${name}\n` +
+      `Phone: ${phone}\n` +
+      `Email: ${email}\n` +
+      `Service needed: ${service}\n` +
+      `Details: ${message}`;
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+    successMsg.classList.remove('hidden');
+    successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    window.open(whatsappUrl, '_blank');
+
+    form.reset();
+    setTimeout(() => successMsg.classList.add('hidden'), 6000);
+  });
+</script>
+
+</body>
+</html>
